@@ -1,78 +1,49 @@
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import { useEffect } from "react";
+import { motion } from "framer-motion";
+
+const SPONSORS = [
+  { src: "sponsor.png", alt: "Sponsor 1" },
+  { src: "sponsor2.png", alt: "Sponsor 2" },
+  { src: "sponsor3.jpg", alt: "Sponsor 3" },
+];
 
 const Sponsors = () => {
-  const controls = useAnimation();
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  useEffect(() => {
-    if (inView) {
-      controls.start("visible");
-    }
-  }, [controls, inView]);
-
-  const containerVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, delayChildren: 0.2, staggerChildren: 0.2 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
-    },
-  };
-
   return (
-    <motion.div
-      className="py-16 bg-white overflow-x-hidden"
-      ref={ref}
-      initial="hidden"
-      animate={controls}
-      variants={containerVariants}
-    >
-      <div className="container mx-auto text-center">
-        <motion.h2
-          className="text-4xl font-bold mb-8 text-black"
-          variants={itemVariants}
+    <div className="border-b border-gray-200 bg-white py-24 sm:py-32">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.7 }}
+          className="mb-14 flex flex-col items-center gap-4 text-center"
         >
-          2024 Partners
-        </motion.h2>
-        <div className="flex flex-wrap justify-center items-center">
-          <motion.div className="w-full md:w-1/4 p-4" variants={itemVariants}>
-            <img
-              src="sponsor.png"
-              alt="Sponsor 1"
-              className="w-full h-auto object-cover"
-            />
-          </motion.div>
-          <motion.div className="w-full md:w-1/4 p-4" variants={itemVariants}>
-            <img
-              src="sponsor2.png"
-              alt="Sponsor 2"
-              className="w-full h-auto object-cover"
-            />
-          </motion.div>
-          <motion.div className="w-full md:w-1/4 p-4" variants={itemVariants}>
-            <img
-              src="sponsor3.jpg"
-              alt="Sponsor 3"
-              className="w-full h-auto object-cover"
-            />
-          </motion.div>
+          <h2 className="text-4xl font-bold tracking-tight text-black sm:text-5xl">
+            2024 Partners
+          </h2>
+          <div className="h-1 w-16 bg-club" />
+        </motion.div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
+          {SPONSORS.map((s, i) => (
+            <motion.div
+              key={s.src}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.7, delay: i * 0.1 }}
+              className="flex h-48 items-center justify-center rounded-2xl border border-gray-200 bg-white p-8 sm:h-56"
+            >
+              <img
+                src={s.src}
+                alt={s.alt}
+                loading="lazy"
+                className="max-h-full max-w-full object-contain"
+              />
+            </motion.div>
+          ))}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 };
 

@@ -1,198 +1,107 @@
 import { Link, useLocation } from "react-router-dom";
 import { HashLink } from "react-router-hash-link";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState, useEffect } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useState } from "react";
 
-const linkVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { delay: 0.3, duration: 0.5 } },
-};
+type NavItem = { key: string; label: string; to: string; hash: boolean };
 
-const textVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.1, duration: 0.5 },
-  }),
-};
-
-const underlineVariants = {
-  // hidden: { width: 0 }, removed for now since navbar coming down from top removed
-  // visible: { width: "100%", transition: { duration: 0.5 } },
-};
+const NAV: NavItem[] = [
+  { key: "home", label: "Home", to: "/#home", hash: true },
+  { key: "gallery", label: "Gallery", to: "/gallery", hash: false },
+  { key: "tickets", label: "Tickets", to: "/#tickets", hash: true },
+  { key: "about", label: "About", to: "/#about", hash: true },
+  { key: "contact", label: "Contact", to: "/#contact", hash: true },
+];
 
 const Header = () => {
-  const [activeLink, setActiveLink] = useState("");
-
-  const headerTexts = ["HOPKINTON", "CAR", "CLUB"];
-
   const location = useLocation();
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    if (location.pathname === "/gallery") {
-      setActiveLink("gallery");
-    } else if (location.hash === "#about") {
-      setActiveLink("about");
-    } else if (location.hash === "#tickets") {
-      setActiveLink("tickets");
-    } else if (location.hash === "#contact") {
-      setActiveLink("contact");
-    } else {
-      setActiveLink("home");
-    }
-  }, [location]);
+  const active =
+    location.pathname === "/gallery"
+      ? "gallery"
+      : location.hash.replace("#", "") || "home";
+
+  useEffect(() => setOpen(false), [location]);
+
+  const linkClass = (key: string) =>
+    `relative text-sm font-medium uppercase tracking-wider transition-colors duration-200 ${
+      active === key ? "text-white" : "text-white/60 hover:text-white"
+    }`;
+
+  const renderLink = (item: NavItem, className: string) =>
+    item.hash ? (
+      <HashLink smooth to={item.to} className={className}>
+        {item.label}
+      </HashLink>
+    ) : (
+      <Link to={item.to} className={className}>
+        {item.label}
+      </Link>
+    );
 
   return (
-    <motion.header
-      className="bg-gradient-to-r 
-      from-[#0B3E27] to-[#186F48]
-      text-white py-3 w-full z-10 shadow-lg relative top-0"
-      initial="hidden"
-      animate="visible"
-    >
-      <nav className="container mx-auto flex flex-col items-center px-4 sm:px-8 lg:px-16 xl:px-24">
-        <div className="text-2xl font-bold relative flex-nowrap overflow-hidden">
-          {headerTexts
-            .join(" ")
-            .split("")
-            .map((char, index) => (
-              <motion.span
-                key={index}
-                className="inline-block"
-                custom={index}
-                initial="hidden"
-                animate="visible"
-                variants={textVariants}
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
-        </div>
-        <motion.div
-          className="border-t border-white mt-4 w-full"
-          initial={{ width: 0 }}
-          animate={{ width: "50%" }}
-          transition={{ duration: 2 }}
-        />
-        <ul className="flex space-x-4 m-3 justify-center">
-          <motion.li variants={linkVariants} className="relative">
-            {location.pathname === "/" ? (
-              <HashLink
-                smooth
-                to="/#home"
-                className="cursor-pointer uppercase text-green-100 hover:text-green-300 transition-colors duration-300"
-              >
-                Home
-                <AnimatePresence>
-                  {activeLink === "home" && (
-                    <motion.div
-                      className="absolute bottom-0 left-0 h-1 bg-green-300"
-                      initial="hidden"
-                      animate="visible"
-                      exit="hidden"
-                      variants={underlineVariants}
-                      key="home-underline"
-                    />
-                  )}
-                </AnimatePresence>
-              </HashLink>
-            ) : (
-              <Link
-                to="/"
-                className="cursor-pointer uppercase text-green-100 hover:text-green-300 transition-colors duration-300"
-              >
-                Home
-              </Link>
-            )}
-          </motion.li>
-          <motion.li variants={linkVariants} className="relative">
-            <Link
-              to={"/gallery"}
-              className="cursor-pointer uppercase text-green-100 hover:text-green-300 transition-colors duration-300"
-            >
-              Gallery
-              <AnimatePresence>
-                {activeLink === "gallery" && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 h-1 bg-green-300"
-                    initial="hidden"
-                    animate="visible"
-                    exit="hidden"
-                    variants={underlineVariants}
-                    key="gallery-underline"
-                  />
-                )}
-              </AnimatePresence>
-            </Link>
-          </motion.li>
-          <motion.li variants={linkVariants} className="relative">
-            <HashLink
-              smooth
-              to="/#tickets"
-              className="cursor-pointer uppercase text-green-100 hover:text-green-300 transition-colors duration-300"
-            >
-              Tickets
-              <AnimatePresence>
-                {activeLink === "tickets" && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 h-1 bg-green-300"
-                    initial="hidden"
-                    animate="visible"
-                    exit="hidden"
-                    variants={underlineVariants}
-                    key="tickets-underline"
-                  />
-                )}
-              </AnimatePresence>
-            </HashLink>
-          </motion.li>
-          <motion.li variants={linkVariants} className="relative">
-            <HashLink
-              smooth
-              to="/#about"
-              className="cursor-pointer uppercase text-green-100 hover:text-green-300 transition-colors duration-300"
-            >
-              About
-              <AnimatePresence>
-                {activeLink === "about" && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 h-1 bg-green-300"
-                    initial="hidden"
-                    animate="visible"
-                    exit="hidden"
-                    variants={underlineVariants}
-                    key="about-underline"
-                  />
-                )}
-              </AnimatePresence>
-            </HashLink>
-          </motion.li>
+    <header className="sticky top-0 z-50 w-full bg-club-dark/95 text-white backdrop-blur supports-[backdrop-filter]:bg-club-dark/85">
+      <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Link
+          to="/"
+          className="text-base font-bold uppercase tracking-[0.2em] sm:text-lg"
+        >
+          Hopkinton Car Club
+        </Link>
 
-          <motion.li variants={linkVariants} className="relative">
-            <HashLink
-              smooth
-              to="/#contact"
-              className="cursor-pointer uppercase text-green-100 hover:text-green-300 transition-colors duration-300"
-            >
-              Contact
-              <AnimatePresence>
-                {activeLink === "contact" && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 h-1 bg-green-300"
-                    initial="hidden"
-                    animate="visible"
-                    exit="hidden"
-                    variants={underlineVariants}
-                    key="contact-underline"
-                  />
-                )}
-              </AnimatePresence>
-            </HashLink>
-          </motion.li>
+        <ul className="hidden items-center gap-8 md:flex">
+          {NAV.map((item) => (
+            <li key={item.key} className="relative py-1">
+              {renderLink(item, linkClass(item.key))}
+              {active === item.key && (
+                <motion.span
+                  layoutId="nav-underline"
+                  className="absolute -bottom-0.5 left-0 right-0 h-px bg-white"
+                />
+              )}
+            </li>
+          ))}
         </ul>
+
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+          className="-mr-2 flex h-10 w-10 flex-col items-center justify-center gap-1.5 md:hidden"
+        >
+          <span
+            className={`h-px w-5 bg-white transition-transform duration-200 ${
+              open ? "translate-y-[3.5px] rotate-45" : ""
+            }`}
+          />
+          <span
+            className={`h-px w-5 bg-white transition-transform duration-200 ${
+              open ? "-translate-y-[3.5px] -rotate-45" : ""
+            }`}
+          />
+        </button>
       </nav>
-    </motion.header>
+
+      <AnimatePresence>
+        {open && (
+          <motion.ul
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden border-t border-white/10 md:hidden"
+          >
+            {NAV.map((item) => (
+              <li key={item.key}>
+                {renderLink(item, `block px-5 py-4 sm:px-8 ${linkClass(item.key)}`)}
+              </li>
+            ))}
+          </motion.ul>
+        )}
+      </AnimatePresence>
+    </header>
   );
 };
 

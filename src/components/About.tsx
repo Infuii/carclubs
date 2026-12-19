@@ -1,98 +1,43 @@
-import React from "react";
-import { motion, useAnimation } from "framer-motion";
-import { useInView } from "react-intersection-observer";
+import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+
+const fadeUp = {
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: "-80px" },
+};
+
+const Label = ({ children }: { children: ReactNode }) => (
+  <h3 className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-white">
+    {children}
+  </h3>
+);
 
 const About = () => {
-  const controls = useAnimation();
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  });
-
-  React.useEffect(() => {
-    if (inView) {
-      controls.start("visible");
-    }
-  }, [controls, inView]);
-
-  const textVariant = {
-    hidden: { opacity: 0, x: -50 },
-    visible: {
-      opacity: 1,
-      x: 0,
-      transition: { duration: 1, delay: 0.2 },
-    },
-  };
-
-  const headingVariant = {
-    hidden: { opacity: 0, y: -50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 1, delay: 0.1 },
-    },
-  };
-
-  const imageVariant1 = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 1, delay: 0.3 },
-    },
-  };
-
-  const imageVariant2 = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: {
-      opacity: 1,
-      scale: 1,
-      transition: { duration: 1, delay: 0.4 },
-    },
-  };
-
-  
-
   return (
-    <div
-      className="relative bg-fixed bg-cover bg-center "
-      style={{ backgroundImage: "url('car6.JPG')" }}
-    >
-      <div className="bg-black bg-opacity-70 md:py-12 py-4">
-        <div className="container mx-auto my-16 px-4" id="about">
-          <motion.div
-            className="flex flex-col md:flex-row items-center md:py-12  py-4"
-            ref={ref}
-            initial="hidden"
-            animate={controls}
-            variants={headingVariant}
-          >
-            <motion.div className="md:w-1/2 md:pr-8" variants={textVariant}>
-              <motion.h2
-                className="text-4xl font-bold text-white mb-4 uppercase"
-                variants={headingVariant}
-              >
-                OUR BEGINNINGS
-              </motion.h2>
-              <motion.p
-                className="text-lg text-gray-300 mb-4"
-                variants={textVariant}
-              >
-                Welcome to the official website of the Hopkinton Car Club. We
-                are a group of car-fanatic students from Hopkinton High School.
-                If you are interested in joining our team or collaborating with
-                us in the future, feel free to read further!
-              </motion.p>
-              <motion.p
-                className="text-lg font-medium text-white mb-2"
-                variants={textVariant}
-              >
-                We Embrace Individuals
-              </motion.p>
-              <motion.p
-                className="text-lg text-gray-300 mb-4"
-                variants={textVariant}
-              >
+    <div className="bg-black py-24 text-white sm:py-32">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
+        <motion.div
+          {...fadeUp}
+          transition={{ duration: 0.8 }}
+          className="lg:col-span-6"
+        >
+          <h2 className="text-4xl font-bold uppercase tracking-tight sm:text-5xl">
+            Our Beginnings
+          </h2>
+          <div className="mt-4 h-1 w-16 bg-club" />
+
+          <p className="mt-8 text-lg leading-relaxed text-gray-300">
+            Welcome to the official website of the Hopkinton Car Club. We are a
+            group of car-fanatic students from Hopkinton High School. If you are
+            interested in joining our team or collaborating with us in the
+            future, feel free to read further!
+          </p>
+
+          <div className="mt-12 space-y-10 border-t border-white/10 pt-10">
+            <div>
+              <Label>We Embrace Individuals</Label>
+              <p className="text-lg leading-relaxed text-gray-300">
                 First, Surya wanted to create a Car Club at HHS. Although many
                 students expressed doubt that this rather unconventional idea
                 would work out, they were soon proved wrong. After gathering
@@ -101,63 +46,70 @@ const About = () => {
                 the school office. A few weeks later, HHS Car Club hit the road
                 in the beginning of the 2023-2024 school year and has been
                 running since.
-              </motion.p>
-              <motion.h2
-                className="text-lg font-medium text-white mb-4 uppercase"
-                variants={headingVariant}
-              >
-                OUR MISSION
-              </motion.h2>
+              </p>
+            </div>
 
-              <motion.p
-                className="text-lg text-gray-300 mb-4"
-                variants={textVariant}
-              >
+            <div>
+              <Label>Our Mission</Label>
+              <p className="text-lg leading-relaxed text-gray-300">
                 We strive to make a positive impact on our community. We host
                 multiple events in different locations throughout the year that
-                are completely free to the public. Our first Cars & Coffee in
-                April 2024 brought together hundreds of families and friends
+                are completely free to the public. Our first Cars &amp; Coffee
+                in April 2024 brought together hundreds of families and friends
                 from dozens of towns. Our events also promote local causes. Our
                 events are always in collaboration with various small businesses
                 and charity organizations that have gained countless customers,
                 donations, and volunteers from our car shows.
-              </motion.p>
-              <motion.h2
-                className="text-lg font-medium text-white mb-4 uppercase"
-                variants={headingVariant}
-              >
-                OUTREACH
-              </motion.h2>
-              <motion.p
-                className="text-lg text-gray-300 mb-4"
-                variants={textVariant}
-              >
+              </p>
+            </div>
+
+            <div>
+              <Label>Outreach</Label>
+              <p className="text-lg leading-relaxed text-gray-300">
                 We are always open to new ways that we can help our community.
-                If you would like to join or collaborate with us, DM @hhscarclub
-                on Instagram or email us at support@hopkintoncarclub.com
-              </motion.p>
-            </motion.div>
-            <motion.div className=" flex-col space-y-4 md:w-1/2 md:block hidden">
-              <div className="relative">
-                <motion.img
-                  src="car7.JPG" // Adjust the path as necessary
-                  alt="Car Clubbing 1"
-                  className="w-3/4 h-auto object-cover shadow-lg mb-4 relative bottom-20 left-20"
-                  style={{ zIndex: 10 }}
-                  variants={imageVariant1}
-                />
-                <motion.img
-                  src="car6.JPG" // Adjust the path as necessary
-                  alt="Car Clubbing 2"
-                  className="absolute top-10 left-10 w-3/4 h-auto object-cover shadow-lg"
-                  style={{ zIndex: 5 }}
-                  variants={imageVariant2}
-                />
-                
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
+                If you would like to join or collaborate with us, DM{" "}
+                <a
+                  href="https://www.instagram.com/hhscarclub/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+                >
+                  @hhscarclub
+                </a>{" "}
+                on Instagram or email us at{" "}
+                <a
+                  href="mailto:support@hopkintoncarclub.com"
+                  className="text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+                >
+                  support@hopkintoncarclub.com
+                </a>
+              </p>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          {...fadeUp}
+          transition={{ duration: 0.8, delay: 0.15 }}
+          className="grid grid-cols-2 gap-4 self-start lg:sticky lg:top-24 lg:col-span-6 lg:grid-cols-1"
+        >
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-900">
+            <img
+              src="car7.JPG"
+              alt="Car Clubbing 1"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-gray-900">
+            <img
+              src="car6.JPG"
+              alt="Car Clubbing 2"
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+        </motion.div>
       </div>
     </div>
   );
